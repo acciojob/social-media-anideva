@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import "./../styles/App.css";
-import PostDetails from "./PostDetails";
 
 
 import {
@@ -13,6 +12,9 @@ import Navbar from "./Navbar";
 import Home from "./Home";
 import Users from "./Users";
 import Notifications from "./Notifications";
+import PostDetails from "./PostDetails";
+import UserPosts from "./UserPosts";
+
 const App = () => {
  const [posts, setPosts] = useState([
   {
@@ -40,7 +42,21 @@ const App = () => {
       wow: 0,
       sad: 0,
     },
+    
   },
+  {
+  id: 3,
+  title: "Hello from Priya",
+  author: "Priya",
+  content: "This is Priya's post!",
+  reactions: {
+    like: 0,
+    love: 0,
+    laugh: 0,
+    wow: 0,
+    sad: 0,
+  },
+},
 ]);
   return (
     <div>
@@ -50,37 +66,42 @@ const App = () => {
 
         <Navbar />
 
-        <Routes>
+       <Routes>
+  <Route
+    path="/"
+    element={
+      <Home
+        posts={posts}
+        setPosts={setPosts}
+      />
+    }
+  />
 
-          <Route
-  path="/"
-  element={<Home
-  posts={posts}
-  setPosts={setPosts}
-/>}
-/>
+  <Route
+    path="/users"
+    element={<Users />}
+  />
 
-          <Route
-            path="/users"
-            element={<Users />}
-          />
+  <Route
+    path="/users/:userId"
+    element={<UserPosts posts={posts} />}
+  />
 
-          <Route
-            path="/notifications"
-            element={<Notifications />}
-          />
-          <Route
-  path="/posts/:id"
-  element={
-    <PostDetails
-      posts={posts}
-      setPosts={setPosts}
-    />
-  }
-/>
+  <Route
+    path="/notifications"
+    element={<Notifications />}
+  />
 
-        </Routes>
-
+  <Route
+    path="/posts/:id"
+    element={
+      <PostDetails
+        posts={posts}
+        setPosts={setPosts}
+      />
+    }
+  />
+</Routes>
       </BrowserRouter>
 
     </div>

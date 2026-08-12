@@ -7,8 +7,7 @@ const Home = ({ posts, setPosts }) => {
   const [title, setTitle] = useState("");
   const [author, setAuthor] = useState("");
   const [content, setContent] = useState("");
-
-  // 👇 Keep handleReaction here
+//handke navigation 
   const handleReaction = (postId, reactionType) => {
     setPosts(
       posts.map((post) => {
@@ -56,6 +55,71 @@ const Home = ({ posts, setPosts }) => {
   return (
     <div>
       {/* your JSX */}
+      return (
+  <div>
+    <h1>GenZ</h1>
+
+    {/* Create Post Form */}
+
+    <form onSubmit={handleSubmit}>
+      <input
+        id="postTitle"
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+        placeholder="Post Title"
+      />
+
+      <select
+        id="postAuthor"
+        value={author}
+        onChange={(e) => setAuthor(e.target.value)}
+      >
+        <option value="">Select Author</option>
+        <option value="Aniket">Aniket</option>
+        <option value="Rahul">Rahul</option>
+        <option value="Priya">Priya</option>
+      </select>
+
+      <textarea
+        id="postContent"
+        value={content}
+        onChange={(e) => setContent(e.target.value)}
+        placeholder="Post Content"
+      />
+
+      <button type="submit">Add Post</button>
+    </form>
+
+    {/* Posts */}
+
+    <div className="posts-list">
+      {posts.map((post) => (
+        <div className="post" key={post.id}>
+          <h3>{post.title}</h3>
+
+          <p>
+            <strong>Author:</strong> {post.author}
+          </p>
+
+          <p>{post.content}</p>
+
+          {/* Your 5 reaction buttons go here */}
+
+          <button
+            className="button"
+            onClick={() => navigate(`/posts/${post.id}`)}
+          >
+            View Post
+          </button>
+
+          <hr />
+        </div>
+      ))}
+    </div>
+  </div>
+);
     </div>
   );
 };
+
+export default Home;

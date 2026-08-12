@@ -1,15 +1,18 @@
 import React, { useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 const PostDetails = ({ posts, setPosts }) => {
   const { id } = useParams();
-  const navigate = useNavigate();
 
-  const post = posts.find((post) => post.id.toString() === id);
+  const post = posts.find(
+    (post) => post.id.toString() === id
+  );
 
   const [isEditing, setIsEditing] = useState(false);
   const [title, setTitle] = useState(post ? post.title : "");
-  const [content, setContent] = useState(post ? post.content : "");
+  const [content, setContent] = useState(
+    post ? post.content : ""
+  );
 
   if (!post) {
     return <h2>Post not found</h2>;
@@ -34,25 +37,7 @@ const PostDetails = ({ posts, setPosts }) => {
 
   return (
     <div className="post">
-      {isEditing ? (
-        <>
-          <input
-            id="postTitle"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-          />
-
-          <textarea
-            id="postContent"
-            value={content}
-            onChange={(e) => setContent(e.target.value)}
-          />
-
-          <button className="button" onClick={handleSave}>
-            Save
-          </button>
-        </>
-      ) : (
+      {!isEditing ? (
         <>
           <h2>{post.title}</h2>
 
@@ -67,6 +52,27 @@ const PostDetails = ({ posts, setPosts }) => {
             onClick={() => setIsEditing(true)}
           >
             Edit
+          </button>
+        </>
+      ) : (
+        <>
+          <input
+            id="postTitle"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+          />
+
+          <textarea
+            id="postContent"
+            value={content}
+            onChange={(e) => setContent(e.target.value)}
+          />
+
+          <button
+            className="button"
+            onClick={handleSave}
+          >
+            Save
           </button>
         </>
       )}
