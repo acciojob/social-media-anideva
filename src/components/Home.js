@@ -92,30 +92,58 @@ const Home = ({ posts, setPosts }) => {
 
     {/* Posts */}
 
-    <div className="posts-list">
-      {posts.map((post) => (
-        <div className="post" key={post.id}>
-          <h3>{post.title}</h3>
+   <div className="posts-list">
+  {posts.map((post) => (
+    <div className="post" key={post.id}>
+      <h3>{post.title}</h3>
 
-          <p>
-            <strong>Author:</strong> {post.author}
-          </p>
+      <p>
+        <strong>Author:</strong> {post.author}
+      </p>
 
-          <p>{post.content}</p>
+      <p>{post.content}</p>
 
-          {/* Your 5 reaction buttons go here */}
+      <div>
+        <button
+          onClick={() => handleReaction(post.id, "like")}
+        >
+          👍 {post.reactions?.like || 0}
+        </button>
 
-          <button
-            className="button"
-            onClick={() => navigate(`/posts/${post.id}`)}
-          >
-            View Post
-          </button>
+        <button
+          onClick={() => handleReaction(post.id, "love")}
+        >
+          ❤️ {post.reactions?.love || 0}
+        </button>
 
-          <hr />
-        </div>
-      ))}
+        <button
+          onClick={() => handleReaction(post.id, "laugh")}
+        >
+          😂 {post.reactions?.laugh || 0}
+        </button>
+
+        <button
+          onClick={() => handleReaction(post.id, "wow")}
+        >
+          😮 {post.reactions?.wow || 0}
+        </button>
+
+        <button>
+          😢 0
+        </button>
+      </div>
+
+      <button
+        className="button"
+        onClick={() => navigate(`/posts/${post.id}`)}
+      >
+        View Post
+      </button>
+
+      <hr />
     </div>
+  ))}
+</div>
   </div>
 );
     </div>

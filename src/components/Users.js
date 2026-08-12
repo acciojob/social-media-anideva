@@ -12,7 +12,7 @@ const Users = () => {
     <div>
       <h2>Users</h2>
 
-      <ul className="users-list">
+      <ul>
         {users.map((user) => (
           <li key={user.id}>
             <Link to={`/users/${user.id}`}>
