@@ -10,9 +10,9 @@ const Users = () => {
 
   return (
     <div>
-      <h2>Users Page</h2>
+      <h2>Users</h2>
 
-      <ul>
+      <ul className="users-list">
         {users.map((user) => (
           <li key={user.id}>
             <Link to={`/users/${user.id}`}>

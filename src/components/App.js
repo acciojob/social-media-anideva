@@ -30,37 +30,38 @@ const App = () => {
       sad: 0,
     },
   },
-  {
-    id: 2,
-    title: "Learning React",
-    author: "Rahul",
-    content: "React Router is easy when explained properly.",
-    reactions: {
-      like: 0,
-      love: 0,
-      laugh: 0,
-      wow: 0,
-      sad: 0,
-    },
+//   {
+//     id: 2,
+//     title: "Learning React",
+//     author: "Rahul",
+//     content: "React Router is easy when explained properly.",
+//     reactions: {
+//       like: 0,
+//       love: 0,
+//       laugh: 0,
+//       wow: 0,
+//       sad: 0,
+//     },
     
-  },
-  {
-  id: 3,
-  title: "Hello from Priya",
-  author: "Priya",
-  content: "This is Priya's post!",
-  reactions: {
-    like: 0,
-    love: 0,
-    laugh: 0,
-    wow: 0,
-    sad: 0,
-  },
-},
+//   },
+//   {
+//   id: 3,
+//   title: "Hello from Priya",
+//   author: "Priya",
+//   content: "This is Priya's post!",
+//   reactions: {
+//     like: 0,
+//     love: 0,
+//     laugh: 0,
+//     wow: 0,
+//     sad: 0,
+//   },
+// },
 ]);
   return (
-    <div>
+    <div className="App">
       {/* Do not remove the main div */}
+<h1>GenZ</h1>
 
       <BrowserRouter>
 
